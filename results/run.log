@@ -1,0 +1,37 @@
+[veri modu: form] 4851 cümle
+0) Baseline: en sık etiket
+  14 etiket  acc=0.8691  f1=0.8377  oov_acc=0.7094  (0.0s)
+  5 etiket   acc=0.8735  f1=0.8214  oov_acc=0.7326  (0.0s)
+1) Orijinal (log-sayım, smoothing yok)
+  14 etiket  acc=0.8365  f1=0.7433  oov_acc=0.7134  (0.1s)
+  5 etiket   acc=0.8634  f1=0.8054  oov_acc=0.7251  (0.1s)
+2) Normalize edilmiş MLE
+  14 etiket  acc=0.8826  f1=0.8547  oov_acc=0.7442  (0.1s)
+  5 etiket   acc=0.8889  f1=0.8514  oov_acc=0.7717  (0.1s)
+3) Add-k smoothing (k dev setinde seçildi)
+  [14 etiket] k grid: {0.001: 0.8817, 0.01: 0.8817, 0.1: 0.8792, 0.5: 0.8577, 1.0: 0.8377} -> 0.001
+  [5 etiket] k grid: {0.001: 0.8868, 0.01: 0.8868, 0.1: 0.8861, 0.5: 0.8732, 1.0: 0.8594} -> 0.001
+  14 etiket  acc=0.8829  f1=0.8539  oov_acc=0.7442
+  5 etiket   acc=0.8889  f1=0.8514  oov_acc=0.7717
+4) + Bilinmeyen kelime (sonek) modeli
+  [14 etiket] k grid: {0.001: 0.9213, 0.01: 0.9221, 0.1: 0.9191, 0.5: 0.8949, 1.0: 0.8743} -> 0.01
+  [5 etiket] k grid: {0.001: 0.9322, 0.01: 0.9322, 0.1: 0.9304, 0.5: 0.9146, 1.0: 0.9022} -> 0.001
+  14 etiket  acc=0.9228  f1=0.8849  oov_acc=0.8672
+  5 etiket   acc=0.9343  f1=0.9089  oov_acc=0.8907
+5) Trigram HMM + unk
+  [14 etiket] k grid: {0.001: 0.927, 0.01: 0.9264, 0.1: 0.9238, 0.5: 0.9062, 1.0: 0.8874} -> 0.001
+  [5 etiket] k grid: {0.001: 0.9359, 0.01: 0.9359, 0.1: 0.9348, 0.5: 0.9256, 1.0: 0.9132} -> 0.001
+  14 etiket  acc=0.9280  f1=0.8921  oov_acc=0.8801  lambdas=[np.float64(0.156), np.float64(0.35), np.float64(0.494)]
+  5 etiket   acc=0.9392  f1=0.9147  oov_acc=0.9012  lambdas=[np.float64(0.132), np.float64(0.37), np.float64(0.498)]
+6) Hız: saf-Python Viterbi vs numpy (14 etiket, aşama-4 modeli, ilk 500 test cümlesi)
+  loop=0.62s  numpy=0.05s  speedup=13.3x  identical=True
+yazıldı: results/results.json
+
+== ÖZET (test seti) ==
+Aşama          |  14 acc  14 mF1  14 wF1  14 OOV |   5 acc   5 mF1   5 wF1   5 OOV
+0 baseline     | 0.8691  0.8377  0.8600  0.7094 | 0.8735  0.8214  0.8627  0.7326
+1 original     | 0.8365  0.7433  0.8235  0.7134 | 0.8634  0.8054  0.8509  0.7251
+2 normalize    | 0.8826  0.8547  0.8804  0.7442 | 0.8889  0.8514  0.8858  0.7717
+3 smoothing    | 0.8829  0.8539  0.8807  0.7442 | 0.8889  0.8514  0.8858  0.7717
+4 unk          | 0.9228  0.8849  0.9222  0.8672 | 0.9343  0.9089  0.9338  0.8907
+5 trigram      | 0.9280  0.8921  0.9275  0.8801 | 0.9392  0.9147  0.9387  0.9012

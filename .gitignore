@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Data (download from google-research-datasets/turkish-treebanks, see README)
+*.conllu
+
+# Large exported model JSONs (regenerate with export_model.py; the site embeds its own copy)
+results/model_*.json
+
+# OS / editor
+.DS_Store
+.ipynb_checkpoints/
