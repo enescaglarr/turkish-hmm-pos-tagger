@@ -458,7 +458,7 @@ function buildTrellis(){
       const rel=Math.max(0,1-(mx-v)/40);
       const bg=`color-mix(in oklab, var(--seq-700) ${Math.round(rel*100)}%, var(--surface-2))`;
       const fg = rel>0.55 ? 'var(--bg)' : 'var(--text-2)';
-      h+=`<td data-t="${t}" data-c="${c}" data-best="${res.path[t]===c?1:0}" style="background:${v<=FLOOR*2?'var(--surface-2)':bg};color:${fg}">${v>-1e9?Math.round(v):'−∞'}</td>`;
+      h+=`<td data-t="${t}" data-c="${c}" data-best="${res.path[t]===c?1:0}" style="background:${isFinite(v)?bg:'var(--surface-2)'};color:${fg}">${v>-1e9?Math.round(v):'−∞'}</td>`;
     }
     h+='</tr>';
   }
