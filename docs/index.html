@@ -301,7 +301,7 @@ const R = DATA.results;
 const FLOOR = Math.log(1e-12);
 const TAGCOL = {NOUN:'var(--s1)',VERB:'var(--s2)',ADJ:'var(--s3)',PUNCT:'var(--s4)',ADV:'var(--s5)',PRON:'var(--s6)',ADP:'var(--s7)',NUM:'var(--s8)'};
 const tagColor = t => TAGCOL[t] || 'var(--text-3)';
-const fmt = x => (x*100).toFixed(1);
+const fmt = x => (x*100+1e-9).toFixed(1);   // +1e-9: 83.65 -> "83.7", consistent with the README
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 if (REPO_URL){ document.getElementById('repoLink').href=REPO_URL; document.getElementById('repoLi').style.display=''; }
 
