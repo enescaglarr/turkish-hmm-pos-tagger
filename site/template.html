@@ -8,8 +8,9 @@
 <meta property="og:title" content="Turkish HMM POS Tagger">
 <meta property="og:description" content="From-scratch HMM POS tagger for Turkish: live in-browser demo, animated Viterbi, and measured improvements (86.9% baseline → 92.8%).">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://enescaglarr.github.io/turkish-hmm-pos-tagger/og.png">
-<meta property="og:url" content="https://enescaglarr.github.io/turkish-hmm-pos-tagger/">
+<meta property="og:image" content="https://enescaglar.com/demos/hmm-pos-tagger/og.png">
+<meta property="og:url" content="https://enescaglar.com/demo/hmm-pos-tagger/">
+<link rel="canonical" href="https://enescaglar.com/demo/hmm-pos-tagger/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,7 +239,7 @@ training (Turkish is agglutinative; the 53k-token training set yields a 21.8k-wo
 add-k <code>k</code> was chosen on a dev split carved out of the training data, never on the test set. Dashed line: the
 "most-frequent tag per word" baseline.</p>
 <div class="charts" id="charts"></div>
-<details><summary>Table view</summary><div id="resultsTable"></div></details>
+<details><summary>Table view</summary><div id="resultsTable" style="overflow-x:auto" tabindex="0" role="region" aria-label="Results table"></div></details>
 
 <h2 id="confusion">Confusion matrix</h2>
 <p>Final bigram model (14 tags). Row: gold tag, column: prediction; colour is row-normalised (recall). Dark off-diagonal cells are
