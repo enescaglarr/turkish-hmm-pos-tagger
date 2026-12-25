@@ -137,7 +137,7 @@ Optional cross-check that the JavaScript Viterbi matches the Python one (require
 
 **`docs/`:**
 
-- The published site (GitHub Pages serves this folder): `index.html` (single file, model embedded) and `og.png` (link-preview image).
+- The published site (GitHub Pages serves this folder): `index.html` (single file, model embedded) and `og.png` (link-preview image, a 1200x630 screenshot of `site/og.html`).
 
 **`results/`:**
 

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Source of docs/og.png. Open at a 1200x630 viewport and take a screenshot.
+     Figures: results/results.json, 14 tags, stage "0 baseline" against stage "5 trigram". -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Turkish HMM POS Tagger link preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;background:#121211;color:#fff;font-family:Inter,sans-serif;position:relative;overflow:hidden}
+.left{position:absolute;left:80px;top:104px;width:580px}
+.eyebrow{font-size:18px;font-weight:600;letter-spacing:.12em;color:#3987e5}
+h1{font:700 76px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:18px 0 24px}
+.lead{font-size:24px;line-height:1.4;color:#c3c2b7}
+.stats{display:flex;gap:36px;margin-top:36px}
+.v{font:700 46px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.k{font-size:16px;color:#8f8e86;margin-top:6px}
+svg{position:absolute;left:690px;top:150px}
+</style>
+</head>
+<body>
+<div class="left">
+  <div class="eyebrow">NATURAL LANGUAGE PROCESSING</div>
+  <h1>Turkish HMM<br>POS Tagger</h1>
+  <p class="lead">From-scratch Hidden Markov Model and animated Viterbi, measured against a most-frequent-tag baseline.</p>
+  <div class="stats">
+    <div><div class="v">86.9 → 92.8%</div><div class="k">accuracy, 14 tags</div></div>
+    <div><div class="v">+17.1 pts</div><div class="k">unknown-word accuracy</div></div>
+  </div>
+</div>
+<svg width="430" height="310" font-family="Inter,sans-serif"></svg>
+<script>
+const svg=document.querySelector('svg'),X=[112,239,366],Y=[78,142,206,270],path=[0,1,2];
+let h='';
+for(let i=0;i<2;i++)for(const a of Y)for(const b of Y)h+=`<line x1="${X[i]}" y1="${a}" x2="${X[i+1]}" y2="${b}" stroke="#333330" stroke-width="1.5"/>`;
+for(let i=0;i<2;i++)h+=`<line x1="${X[i]}" y1="${Y[path[i]]}" x2="${X[i+1]}" y2="${Y[path[i+1]]}" stroke="#d95926" stroke-width="4"/>`;
+X.forEach((x,i)=>Y.forEach((y,j)=>h+=`<circle cx="${x}" cy="${y}" r="13" fill="${path[i]===j?'#3987e5':'#2f2f2c'}"/>`));
+['Kedi','uyuyor','.'].forEach((t,i)=>h+=`<text x="${X[i]}" y="34" fill="#fff" font-size="18" font-weight="600" text-anchor="middle">${t}</text>`);
+['NOUN','VERB','PUNCT','ADJ'].forEach((t,j)=>h+=`<text x="86" y="${Y[j]+6}" fill="#c3c2b7" font-size="17" text-anchor="end">${t}</text>`);
+svg.innerHTML=h;
+</script>
+</body>
+</html>
