@@ -4,7 +4,7 @@ Turkish HMM POS Tagger is a part-of-speech tagger for Turkish built from scratch
 
 **Live demo:** https://enescaglarr.github.io/turkish-hmm-pos-tagger/
 
-**Also on my portfolio:** https://enescaglar.com/#/demo/hmm-pos-tagger
+**Also on my portfolio:** https://enescaglar.com/demo/hmm-pos-tagger/
 
 The project started as a course assignment for a Natural Language Processing class and was then improved step by step, measuring each change on a held-out test set. Against a most-frequent-tag baseline of **86.9%**, the final model reaches **92.8%** token accuracy (14 tags); on words never seen in training it goes from 70.9% to **88.0%**. The original assignment model scored 83.6%, below that baseline.
 
