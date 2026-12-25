@@ -32,14 +32,14 @@ iyileştirme oldu. Lemma tabanlı eski sonuçlar `results/results_lemma.json`'da
 | 4 + Bilinmeyen kelime modeli | 0.9228 | 0.8849 | 0.9222 | 0.8672 | 0.9343 | 0.8907 |
 | **5 + Trigram HMM** | **0.9280** | **0.8921** | **0.9275** | **0.8801** | **0.9392** | **0.9012** |
 
-**Net kazanç (orijinal → final):** 14 etiket **0.837 → 0.928** (+9.2 puan, hata oranı %16.4 → %7.2),
+**Net kazanç (orijinal → final):** 14 etiket **0.836 → 0.928** (+9.1 puan, hata oranı %16.4 → %7.2),
 5 etiket **0.863 → 0.939** (+7.6 puan). Bilinmeyen kelimelerde 0.713 → 0.880.
 
 ## Aşama aşama ne değişti, neden
 
 ### 1 → 2: Sayımları gerçek olasılığa çevirmek (+4.6 puan)
 Orijinal kod `log(count)` kullanıyordu; satır toplamına bölünmeyen sayımlar sık etiketlere (NOUN) haksız
-avantaj verir. Orijinal model bu yüzden "en sık etiket" baseline'ının (0.869) bile altındaydı (0.837).
+avantaj verir. Orijinal model bu yüzden "en sık etiket" baseline'ının (0.869) bile altındaydı (0.836).
 `count / row_total` ile 0.883'e çıktı. OOV doğruluğu hâlâ 0.74: bilinmeyen kelimeler sabit taban
 olasılıkla ele alınıyor ve test tokenlarının üçte biri bilinmeyen olduğundan baskın hata kaynağı bu.
 

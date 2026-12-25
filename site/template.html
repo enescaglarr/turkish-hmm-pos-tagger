@@ -6,7 +6,7 @@
 <title>Turkish HMM POS Tagger</title>
 <meta name="description" content="A Hidden Markov Model part-of-speech tagger for Turkish, written from scratch and improved step by step — with an in-browser demo, an animated Viterbi trellis and before/after results.">
 <meta property="og:title" content="Turkish HMM POS Tagger">
-<meta property="og:description" content="From-scratch HMM POS tagger for Turkish: live in-browser demo, animated Viterbi, and measured before/after improvements (83.7% → 92.8%).">
+<meta property="og:description" content="From-scratch HMM POS tagger for Turkish: live in-browser demo, animated Viterbi, and measured improvements (86.9% baseline → 92.8%).">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://enescaglarr.github.io/turkish-hmm-pos-tagger/og.png">
 <meta property="og:url" content="https://enescaglarr.github.io/turkish-hmm-pos-tagger/">
@@ -253,7 +253,7 @@ systematic confusions — the most prominent are <b>ADJ↔NOUN</b> and <b>VERB�
 <h2 id="method">Method and improvements</h2>
 <ol class="steps">
   <li><b>Original assignment — log-counts.</b> Viterbi used <code>log(count)</code> directly, with <code>1e-12</code> for unseen events.
-      Because counts were never divided by their row totals, frequent tags (NOUN) got an unfair advantage. 14-tag accuracy 0.837 — below
+      Because counts were never divided by their row totals, frequent tags (NOUN) got an unfair advantage. 14-tag accuracy 0.836 — below
       even the most-frequent-tag baseline (0.869).</li>
   <li><b>Proper MLE.</b> <code>P(t<sub>i</sub>|t<sub>i−1</sub>) = c(t<sub>i−1</sub>,t<sub>i</sub>)/c(t<sub>i−1</sub>)</code>,
       <code>P(w|t) = c(t,w)/c(t)</code>. <b class="delta">+4.6 points</b>. Unknown words are still handled by a flat floor
@@ -301,7 +301,7 @@ const R = DATA.results;
 const FLOOR = Math.log(1e-12);
 const TAGCOL = {NOUN:'var(--s1)',VERB:'var(--s2)',ADJ:'var(--s3)',PUNCT:'var(--s4)',ADV:'var(--s5)',PRON:'var(--s6)',ADP:'var(--s7)',NUM:'var(--s8)'};
 const tagColor = t => TAGCOL[t] || 'var(--text-3)';
-const fmt = x => (x*100+1e-9).toFixed(1);   // +1e-9: 83.65 -> "83.7", consistent with the README
+const fmt = x => (x*100+1e-9).toFixed(1);   // exact values, one decimal, as in the README
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 if (REPO_URL){ document.getElementById('repoLink').href=REPO_URL; document.getElementById('repoLi').style.display=''; }
 

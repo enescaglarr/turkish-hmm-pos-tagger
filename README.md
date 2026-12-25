@@ -6,7 +6,7 @@ Turkish HMM POS Tagger is a part-of-speech tagger for Turkish built from scratch
 
 **Also on my portfolio:** https://enescaglar.com/#/demo/hmm-pos-tagger
 
-The project started as a course assignment for a Natural Language Processing class and was then improved step by step, measuring each change on a held-out test set: **83.7% → 92.8%** token accuracy (14 tags), and **71.3% → 88.0%** on words never seen in training.
+The project started as a course assignment for a Natural Language Processing class and was then improved step by step, measuring each change on a held-out test set. Against a most-frequent-tag baseline of **86.9%**, the final model reaches **92.8%** token accuracy (14 tags); on words never seen in training it goes from 70.9% to **88.0%**. The original assignment model scored 83.6%, below that baseline.
 
 ## Quick Start
 
@@ -193,8 +193,8 @@ Optional cross-check that the JavaScript Viterbi matches the Python one (require
 
 | Stage | 14-tag accuracy | 14-tag OOV accuracy | 5-tag accuracy |
 |---|---|---|---|
-| Baseline — most frequent tag per word | 86.9 | 70.9 | 87.4 |
-| 1. Original assignment (log-counts, floor `1e-12`) | 83.7 | 71.3 | 86.3 |
+| Baseline — most frequent tag per word | 86.9 | 70.9 | 87.3 |
+| 1. Original assignment (log-counts, floor `1e-12`) | 83.6 | 71.3 | 86.3 |
 | 2. + Proper MLE (normalise counts) | 88.3 | 74.4 | 88.9 |
 | 3. + Add-k smoothing (k tuned on dev) | 88.3 | 74.4 | 88.9 |
 | 4. + Unknown-word model | 92.3 | 86.7 | 93.4 |

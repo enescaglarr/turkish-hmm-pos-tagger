@@ -4,7 +4,7 @@ Five example sentences tagged by the final bigram HMM (14-tag model, trained on 
 
 Tag set: NOUN, VERB, ADJ, ADV, PRON, DET, ADP, CONJ, NUM, PRT, PUNCT, AFFIX, ONOM, X.
 
-Test-set accuracy: original 83.7% → final bigram 92.3% (trigram 92.8%). Unknown-word accuracy 71.3% → 86.7%.
+Test-set accuracy: most-frequent-tag baseline 86.9% → final bigram 92.3% (trigram 92.8%); the original assignment model scored 83.6%. Unknown-word accuracy: baseline 70.9%, original 71.3%, final bigram 86.7%.
 
 ## 1. Dün akşam arkadaşlarımla sinemaya gittik ve çok güzel bir film izledik.
 
