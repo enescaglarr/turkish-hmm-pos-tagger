@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turkish HMM POS Tagger</title>
-<meta name="description" content="A Hidden Markov Model part-of-speech tagger for Turkish, written from scratch and improved step by step — with an in-browser demo, an animated Viterbi trellis and before/after results.">
+<meta name="description" content="A Hidden Markov Model part-of-speech tagger for Turkish, written from scratch and improved step by step, with an in-browser demo, an animated Viterbi trellis and before/after results.">
 <meta property="og:title" content="Turkish HMM POS Tagger">
 <meta property="og:description" content="From-scratch HMM POS tagger for Turkish: live in-browser demo, animated Viterbi, and measured improvements (86.9% baseline → 92.8%).">
 <meta property="og:type" content="website">
@@ -187,7 +187,7 @@ footer{margin-top:60px;color:var(--text-3);font-size:.85rem;border-top:1px solid
   <div>
     <span class="eyebrow">Natural Language Processing · Hidden Markov Models</span>
     <h1>Turkish HMM POS Tagger</h1>
-    <p class="lead">A part-of-speech tagger for Turkish built from scratch — taken from a course-assignment baseline to a final
+    <p class="lead">A part-of-speech tagger for Turkish built from scratch, taken from a course-assignment baseline to a final
     model through five measured improvements. Everything on this page runs in your browser: the model is embedded and Viterbi
     is implemented in JavaScript.</p>
   </div>
@@ -242,7 +242,7 @@ add-k <code>k</code> was chosen on a dev split carved out of the training data, 
 
 <h2 id="confusion">Confusion matrix</h2>
 <p>Final bigram model (14 tags). Row: gold tag, column: prediction; colour is row-normalised (recall). Dark off-diagonal cells are
-systematic confusions — the most prominent are <b>ADJ↔NOUN</b> and <b>VERB↔NOUN</b>: Turkish freely uses adjectives as nouns, and verbal nouns / participles blur the VERB–NOUN line.</p>
+systematic confusions; the most prominent are <b>ADJ↔NOUN</b> and <b>VERB↔NOUN</b>: Turkish freely uses adjectives as nouns, and verbal nouns / participles blur the VERB–NOUN line.</p>
 <div class="card heat-wrap" id="confusion-wrap"></div>
 
 <h2 id="transitions">Transition matrix</h2>
@@ -252,28 +252,28 @@ systematic confusions — the most prominent are <b>ADJ↔NOUN</b> and <b>VERB�
 
 <h2 id="method">Method and improvements</h2>
 <ol class="steps">
-  <li><b>Original assignment — log-counts.</b> Viterbi used <code>log(count)</code> directly, with <code>1e-12</code> for unseen events.
-      Because counts were never divided by their row totals, frequent tags (NOUN) got an unfair advantage. 14-tag accuracy 0.836 — below
+  <li><b>Original assignment: log-counts.</b> Viterbi used <code>log(count)</code> directly, with <code>1e-12</code> for unseen events.
+      Because counts were never divided by their row totals, frequent tags (NOUN) got an unfair advantage. 14-tag accuracy 0.836, below
       even the most-frequent-tag baseline (0.869).</li>
   <li><b>Proper MLE.</b> <code>P(t<sub>i</sub>|t<sub>i−1</sub>) = c(t<sub>i−1</sub>,t<sub>i</sub>)/c(t<sub>i−1</sub>)</code>,
       <code>P(w|t) = c(t,w)/c(t)</code>. <b class="delta">+4.6 points</b>. Unknown words are still handled by a flat floor
-      probability, so OOV accuracy stays at 0.74 — and with a third of test tokens unseen, that is now the dominant error source.</li>
+      probability, so OOV accuracy stays at 0.74, and with a third of test tokens unseen, that is now the dominant error source.</li>
   <li><b>Add-k smoothing.</b> k ∈ {0.001, 0.01, 0.1, 0.5, 1} on the dev split; best k=0.001, effect ≈0. Laplace (k=1) actually hurts:
       with a ~22,000-word vocabulary, adding 22,000 pseudo-counts per tag flattens the emission distributions.</li>
   <li><b>Unknown-word model (TnT-style).</b> Word signature: <code>&lt;NUM&gt;</code>, <code>&lt;PUNCT&gt;</code>, or
       capitalisation + last 3/2/1 characters (<code>&lt;l:-lar&gt;</code>). Words seen once in training stand in for unknown words and
       feed <code>P(t|sig)</code>; emission ∝ <code>P(t|sig)/P(t)</code>. My first attempt (<code>P(sig|t)</code>, normalised per tag) was
       worse than a constant-NOUN rule; the TnT formulation with a prior raised OOV accuracy <b class="delta">0.74→0.87</b> and overall
-      accuracy by <b class="delta">+4.0 points</b> — the largest gain of all, because Turkish suffixes carry most of the POS signal
+      accuracy by <b class="delta">+4.0 points</b>, the largest gain of all, because Turkish suffixes carry most of the POS signal
       (<code>-dı/-di</code> → VERB, <code>-lar/-ler</code> → NOUN, digits → NUM).</li>
   <li><b>Trigram HMM.</b> <code>P(t<sub>i</sub>|t<sub>i−2</sub>,t<sub>i−1</sub>)</code> with deleted-interpolation back-off
       (λ<sub>1,2,3</sub> = 0.16 / 0.35 / 0.49). <b class="delta">+0.5 points</b>; modest because the corpus is small (53k tokens) and
       Turkish word order is flexible. The demo on this page uses the bigram model.</li>
-  <li><b>Vectorised Viterbi.</b> A <code>(T×1) + (T×T)</code> matrix sum and <code>argmax</code> instead of a triple loop; 15× faster,
+  <li><b>Vectorised Viterbi.</b> A <code>(T×1) + (T×T)</code> matrix sum and <code>argmax</code> instead of a triple loop; 13× faster,
       identical output. This is the formulation ported to JavaScript.</li>
 </ol>
 <h3>A note on the data: word forms, not lemmas</h3>
-<p>The reader supplied with the assignment took column 3 of the CoNLL-U files — the <em>lemma</em> (<code>kiloyla → kilo</code>) — so
+<p>The reader supplied with the assignment took column 3 of the CoNLL-U files, the <em>lemma</em> (<code>kiloyla → kilo</code>), so
 the assignment models were trained and evaluated on lemma sequences. Every number on this page instead uses column 2, the actual
 word form, with the treebank's inflectional-group pieces (<code>SpaceAfter=No</code>) merged back into whole words and the last group's
 tag taken as the word's tag. That is what makes the live demo meaningful, and it is also harder: the vocabulary grows from 8k to 22k
@@ -282,7 +282,7 @@ and the unseen-word rate from 9% to 32%, which is exactly why the unknown-word m
 <p>Bigram context cannot resolve ADJ↔NOUN and VERB↔NOUN confusions; a discriminative model (averaged perceptron or CRF) with
 richer features would be needed. The signature model only looks at the last three characters; a proper morphological analyser
 (e.g. Zemberek) would improve OOV further. A most-frequent-tag baseline of 0.869 shows that the word itself carries most of the
-information — the HMM's contribution is concentrated on ambiguous and unknown words, which is where the 6-point gap over the baseline
+information: the HMM's contribution is concentrated on ambiguous and unknown words, which is where the 6-point gap over the baseline
 comes from.</p>
 <h3>How it's built</h3>
 <p>Python: <code>hmm/model.py</code> (bigram + trigram HMM, TnT unknown-word model, vectorised Viterbi), <code>experiments.py</code>
@@ -441,7 +441,7 @@ function showWhy(i){
       <b>Transition</b> ${prevTag?`log P(${M.tags[c]} | ${prevTag})`:`log P(${M.tags[c]} | &lt;START&gt;)`} = ${transIn.toFixed(2)}
       <span class="muted">(${(100*Math.exp(transIn)).toFixed(1)}%)</span><br>
       <b>Best path score here</b> ${col[c].toFixed(2)}<br>
-      <b>Runner-up</b> ${rt} at ${rv.toFixed(2)} — margin <b>${gap.toFixed(2)}</b> ${gap<1.5?'<span class="muted">(close call)</span>':gap<5?'<span class="muted">(fairly confident)</span>':'<span class="muted">(confident)</span>'}
+      <b>Runner-up</b> ${rt} at ${rv.toFixed(2)}, margin <b>${gap.toFixed(2)}</b> ${gap<1.5?'<span class="muted">(close call)</span>':gap<5?'<span class="muted">(fairly confident)</span>':'<span class="muted">(confident)</span>'}
     </div></div>`;
   $('why').classList.add('open');
 }
@@ -509,7 +509,7 @@ function setStep(k){
   if(k===0) st.textContent='Ready. Press Play or Step.';
   else if(k===1) st.textContent=`Word 1/${n} “${words[0]}”: start probability × emission for every tag.`;
   else if(k<=n) st.textContent=`Word ${k}/${n} “${words[k-1]}”: for each tag, pick the best previous tag (arrows) and add the emission.`;
-  else st.textContent='Done: add end probabilities, take the best final tag and follow the arrows back — the orange path is the answer.';
+  else st.textContent='Done: add end probabilities, take the best final tag and follow the arrows back: the orange path is the answer.';
   $('tPlay').textContent = anim.timer ? '⏸ Pause' : '▶ Play';
 }
 function play(){
@@ -586,10 +586,10 @@ function barChart(title, sub, setName, metric, yMin){
   return `<figure><figcaption>${title}</figcaption><div class="sub">${sub}</div>${s}<div class="legend"><span><i style="background:var(--s2)"></i>Original assignment</span><span><i style="background:var(--s1)"></i>Improvement stages</span><span><i style="border-top:2px dashed var(--text-3);height:0;vertical-align:3px"></i>Most-frequent-tag baseline</span></div></figure>`;
 }
 $('charts').innerHTML =
-  barChart('Accuracy — 14 tags','Test-set accuracy, %','14 etiket','accuracy',0.78)+
-  barChart('Accuracy — 5 tags','Test-set accuracy, %','5 etiket','accuracy',0.80)+
-  barChart('Unknown-word accuracy — 14 tags','Word forms never seen in training (32% of the test set)','14 etiket','oov_accuracy',0.60)+
-  barChart('Weighted-F1 — 14 tags','F1 weighted by class size, %','14 etiket','weighted_f1',0.76);
+  barChart('Accuracy, 14 tags','Test-set accuracy, %','14 etiket','accuracy',0.78)+
+  barChart('Accuracy, 5 tags','Test-set accuracy, %','5 etiket','accuracy',0.80)+
+  barChart('Unknown-word accuracy, 14 tags','Word forms never seen in training (32% of the test set)','14 etiket','oov_accuracy',0.60)+
+  barChart('Weighted-F1, 14 tags','F1 weighted by class size, %','14 etiket','weighted_f1',0.76);
 document.querySelectorAll('svg .bar').forEach(p=>{
   p.addEventListener('mousemove',e=>showTip(e,`${p.dataset.n}: ${fmt(+p.dataset.v)}%`));
   p.addEventListener('mouseleave',hideTip);
